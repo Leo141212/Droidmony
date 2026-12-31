@@ -4,7 +4,9 @@ CXXDIR=$(ls -d "$S"/include/c++/* | head -1); CXXARCH=$(dirname "$(ls -d "$CXXDI
 C="'-nostdinc','-isystem','$S/cl','-isystem','$S/include','-mno-outline-atomics','-D_GNU_SOURCE','-Wno-everything','-DMSH_OHOS','-DVK_USE_PLATFORM_OHOS'"; X="'-nostdinc','-nostdinc++','-isystem','$CXXDIR','-isystem','$CXXARCH','-isystem','$S/cl','-isystem','$S/include','-mno-outline-atomics','-D_GNU_SOURCE','-Wno-everything','-DMSH_OHOS','-DVK_USE_PLATFORM_OHOS'"
 L="'-nostdlib','--ld-path=$W/bin/ld.lld','-L$W/lib','-L$S/lib'"
 [ -z "${CXX_RUNTIME:-}" ] || L="$L,$CXX_RUNTIME"
-L="$L,'-lcxxshim','-lcxxgl','-lc','-Wl,-z,max-page-size=16384','-Wl,--undefined-version','-Wl,--build-id=sha1','-Wl,--error-limit=0'"
+L="$L,'-lcxxshim'"
+[ "${CXX_GL_RUNTIME:-1}" = 0 ] || L="$L,'-lcxxgl'"
+L="$L,'-lc','-Wl,-z,max-page-size=16384','-Wl,--undefined-version','-Wl,--build-id=sha1','-Wl,--error-limit=0'"
 cat > "$W/cross.ini" <<I
 [binaries]
 c = ['/usr/bin/clang','-target','aarch64-linux-musl']
