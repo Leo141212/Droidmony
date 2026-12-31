@@ -16,7 +16,7 @@ The bundled driver is built from [`JimVulkan/radv-xclipse`](https://github.com/J
 ## How it integrates
 
 - **`drivers/xclipse.h`**: Probes `/dev/dri/renderD128`..`renderD131` with `DRM_IOCTL_VERSION` and selects the `amdgpu` render node.
-- **`drivers/xclipse/xclipse.sh`**: Cross-compiles `libvulkan_radeon.so` (`build/vulkan.radv.so`) against HarmonyOS's musl sysroot with `drivers/mesa/cross.sh` and the `pthread_cancel` shim from `drivers/mali/libc.c`. Applies the same six common hunks from `drivers/mesa/mesa.patch` as the Mali build. No LLVM or host shader compilers are required.
+- **`drivers/xclipse/xclipse.sh`**: Cross-compiles `libvulkan_radeon.so` (`build/vulkan.radv.so`) against HarmonyOS's musl sysroot with `drivers/mesa/cross.sh`, statically linking Alpine's `libstdc++` and `libsupc++` for RADV's ACO compiler. It also uses the `pthread_cancel` shim from `drivers/mali/libc.c`. Applies the same six common hunks from `drivers/mesa/mesa.patch` as the Mali build. No LLVM or host shader compilers are required. If the sysroot predates these static libraries, remove it and rerun `sh tools/sysroot.sh`.
 - **`drivers/vulkan/icd.cc`**: Selects `vulkan.radv.so` when neither `/dev/kgsl-3d0` (Adreno) nor `/dev/mali0` (Mali) is present and `xc_present()` returns true.
 - **`drivers/link.h`**: Recognizes `xc_open()` in `fences()` so the display composer can start. Android exposes no `sw_sync` or KCPU fence queue on Exynos, so `seq_fd()` returns `-1` (immediately signaled per the Vulkan `SYNC_FD` spec).
 - **`runtime/sys.cc`**: Exposes `/dev/dri` and `/dev/dri/renderD128`..`renderD131` to HarmonyOS processes (not `card*` KMS nodes).

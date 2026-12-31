@@ -17,7 +17,7 @@ if [ ! -d "$W/mesa" ]; then rm -rf "$W/mesa.new"; git init -q "$W/mesa.new"; get
 mkdir -p "$W/mesa/include/vulkan"
 cp "$H/vulkan_ohos.h" "$W/mesa/include/vulkan/vulkan_ohos.h"
 quiet() { L=$W/$1.log; shift; "$@" > "$L" 2>&1 || { grep -E 'error|ERROR|FAILED|undefined' "$L" | head -40; tail -25 "$L"; exit 1; }; }
-PKG=pkg-config; PKGDIR=$W/drm/lib/pkgconfig; . "$R/drivers/mesa/cross.sh"
+PKG=pkg-config; PKGDIR=$W/drm/lib/pkgconfig; CXX_RUNTIME="'-Wl,--start-group','-lstdc++','-lsupc++','-lcxxshim','-lcxxgl','-Wl,--end-group'"; . "$R/drivers/mesa/cross.sh"
 clang -target aarch64-linux-musl -O2 -fPIC -ffreestanding -c "$R/drivers/mali/libc.c" -o "$W/lib/libc_more.o"; "$W/bin/gnuar" csr "$W/lib/libcxxshim.a" "$W/lib/cxx.o" "$W/lib/libc_more.o"
 # libdrm with radv-xclipse's two patches for Samsung's sgpu kernel driver (MMR cache + handle table)
 if [ ! -f "$PKGDIR/libdrm_amdgpu.pc" ]; then rm -rf "$W/libdrm" "$W/drmout"; git clone -q --depth 1 -b $DRM https://gitlab.freedesktop.org/mesa/libdrm.git "$W/libdrm"
