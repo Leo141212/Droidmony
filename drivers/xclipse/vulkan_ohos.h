@@ -133,6 +133,42 @@ VKAPI_ATTR VkResult VKAPI_CALL vkQueueSignalReleaseImageOHOS(
     VkImage image,
     int32_t *pNativeFenceFd);
 
+typedef VkResult (VKAPI_PTR *PFN_vkCreateSurfaceOHOS)(
+    VkInstance instance,
+    const VkSurfaceCreateInfoOHOS *pCreateInfo,
+    const VkAllocationCallbacks *pAllocator,
+    VkSurfaceKHR *pSurface);
+
+typedef VkResult (VKAPI_PTR *PFN_vkGetNativeBufferPropertiesOHOS)(
+    VkDevice device,
+    const OH_NativeBuffer *buffer,
+    VkNativeBufferPropertiesOHOS *pProperties);
+
+typedef VkResult (VKAPI_PTR *PFN_vkGetMemoryNativeBufferOHOS)(
+    VkDevice device,
+    const VkMemoryGetNativeBufferInfoOHOS *pInfo,
+    OH_NativeBuffer **pBuffer);
+
+typedef VkResult (VKAPI_PTR *PFN_vkGetSwapchainGrallocUsageOHOS)(
+    VkDevice device,
+    VkFormat format,
+    VkImageUsageFlags imageUsage,
+    uint64_t *grallocUsage);
+
+typedef VkResult (VKAPI_PTR *PFN_vkAcquireImageOHOS)(
+    VkDevice device,
+    VkImage image,
+    int32_t nativeFenceFd,
+    VkSemaphore semaphore,
+    VkFence fence);
+
+typedef VkResult (VKAPI_PTR *PFN_vkQueueSignalReleaseImageOHOS)(
+    VkQueue queue,
+    uint32_t waitSemaphoreCount,
+    const VkSemaphore *pWaitSemaphores,
+    VkImage image,
+    int32_t *pNativeFenceFd);
+
 #ifdef __cplusplus
 }
 #endif
